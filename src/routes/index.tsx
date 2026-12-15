@@ -5,6 +5,11 @@ import bodegaAsset from "@/assets/raiz-bodega.jpg.asset.json";
 import heroAsset from "@/assets/raiz-hero.jpg.asset.json";
 import tartarAsset from "@/assets/raiz-tartar.jpg.asset.json";
 import { chefPick, drinkSections, foodSections, type MenuSection } from "@/lib/menu";
+import { photoUrl } from "@/lib/photo";
+
+const heroPhoto = photoUrl(heroAsset);
+const tartarPhoto = photoUrl(tartarAsset);
+const bodegaPhoto = photoUrl(bodegaAsset);
 
 type Carta = "comida" | "bebidas";
 
@@ -36,14 +41,16 @@ function Index() {
   return (
     <div className="min-h-screen">
       <header className="relative isolate flex min-h-[34rem] flex-col items-center justify-center overflow-hidden px-6 py-24 text-center sm:min-h-[42rem]">
-        <img
-          src={heroAsset.url}
-          alt=""
-          fetchPriority="high"
-          width={1792}
-          height={1008}
-          className="absolute inset-0 -z-20 size-full object-cover"
-        />
+        {heroPhoto ? (
+          <img
+            src={heroPhoto}
+            alt=""
+            fetchPriority="high"
+            width={1792}
+            height={1008}
+            className="absolute inset-0 -z-20 size-full object-cover"
+          />
+        ) : null}
         <div className="absolute inset-0 -z-10 bg-(image:--gradient-hero)" />
         <div className="pointer-events-none absolute inset-4 -z-10 border border-primary/25 sm:inset-6" />
 
@@ -93,15 +100,17 @@ function Index() {
         {active === "comida" ? (
           <section
             aria-label="Recomendación del chef"
-            className="mb-14 grid overflow-hidden rounded-md border border-primary/40 bg-card shadow-(--shadow-card) md:grid-cols-2"
+            className={`mb-14 grid overflow-hidden rounded-md border border-primary/40 bg-card shadow-(--shadow-card) ${tartarPhoto ? "md:grid-cols-2" : ""}`}
           >
-            <img
-              src={tartarAsset.url}
-              alt="Steak tartar con yema curada y tostas de masa madre"
-              width={1472}
-              height={1104}
-              className="aspect-[4/3] size-full object-cover md:aspect-auto"
-            />
+            {tartarPhoto ? (
+              <img
+                src={tartarPhoto}
+                alt="Steak tartar con yema curada y tostas de masa madre"
+                width={1472}
+                height={1104}
+                className="aspect-[4/3] size-full object-cover md:aspect-auto"
+              />
+            ) : null}
             <div className="flex flex-col justify-center p-8 sm:p-12">
               <p className="text-[0.7rem] font-medium tracking-[0.38em] text-primary uppercase">
                 Recomendación del chef
@@ -125,13 +134,15 @@ function Index() {
             aria-label="Bodega"
             className="relative isolate mb-14 flex min-h-64 items-center overflow-hidden rounded-md border border-primary/40 shadow-(--shadow-card) sm:min-h-80"
           >
-            <img
-              src={bodegaAsset.url}
-              alt=""
-              width={1904}
-              height={816}
-              className="absolute inset-0 -z-20 size-full object-cover"
-            />
+            {bodegaPhoto ? (
+              <img
+                src={bodegaPhoto}
+                alt=""
+                width={1904}
+                height={816}
+                className="absolute inset-0 -z-20 size-full object-cover"
+              />
+            ) : null}
             <div className="absolute inset-0 -z-10 bg-(image:--gradient-banner)" />
             <div className="max-w-md p-8 sm:p-12">
               <p className="text-[0.7rem] font-medium tracking-[0.38em] text-primary uppercase">
